@@ -1,0 +1,16 @@
+{
+  "name": "reply-bot-induk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Multi-tenant Telegram Reply-Bot Builder (Mother Bot + Child Bots) with pure Rich Message & Draft Message UI",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init:local": "wrangler d1 execute reply_bot_hub_db --local --file=./migrations/0001_init.sql",
+    "db:init:remote": "wrangler d1 execute reply_bot_hub_db --remote --file=./migrations/0001_init.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

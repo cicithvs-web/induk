@@ -1,0 +1,25 @@
+{
+  // Konfigurasi Cloudflare Workers + D1 SQLite (100% Free Tier, tanpa VPS)
+  "name": "reply-bot-induk",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+
+  // Jadwal pembersihan otomatis link pesan >30 hari & cache kedaluwarsa setiap hari pukul 03:00 UTC
+  "triggers": {
+    "crons": ["0 3 * * *"]
+  },
+
+  // Hubungkan database D1 (ganti database_id dengan hasil perintah: npx wrangler d1 create reply_bot_hub_db)
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "reply_bot_hub_db",
+      "database_id": "GANTI_DENGAN_DATABASE_ID_D1_KAMU"
+    }
+  ]
+
+  // Secrets wajib (diset lewat `npx wrangler secret put <NAMA>` atau menu Settings -> Variables & Secrets di Dashboard):
+  // 1. MOTHER_BOT_TOKEN      : Token BotFather untuk Bot Induk (contoh: token @LessSrvBot)
+  // 2. SETUP_SECRET          : Password bebas untuk sekali klik aktivasi webhook Bot Induk di /setup?key=...
+  // 3. ENCRYPTION_KEY        : (Opsional, disarankan) Kunci acak bebas untuk mengenkripsi token Bot Anak (AES-GCM) di database
+}
